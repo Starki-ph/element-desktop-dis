@@ -1,0 +1,9 @@
+{
+    "appId": "io.element.dis.beta",
+    "name": "element-desktop-dis-beta",
+    "productName": "Element DIS Beta",
+    "description": "Element with Discord-like voice channels (beta build)",
+    "protocols": ["io.element.dis", "element"],
+    "linux.executableName": "element-desktop-dis-beta",
+    "linux.deb.name": "element-dis-beta"
+}

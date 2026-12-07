@@ -1,0 +1,87 @@
+# Builds the unsigned macOS installer of the DIS beta (apps/desktop/element.io/dis-beta) from this checkout:
+# the web app with its changes, then the desktop app around it, as one universal (Intel and Apple Silicon) dmg and zip.
+#
+# Runs on pushes to the beta's feature branches, or by hand from the Actions tab.
+# The build is not signed nor notarised: on first launch macOS asks to confirm opening it (right click, Open).
+name: Build DIS beta (macOS)
+on:
+    workflow_dispatch: {}
+    push:
+        branches: ["feature/voice-*"]
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+permissions:
+    contents: read
+jobs:
+    build:
+        name: Build macOS Universal
+        runs-on: macos-26
+        env:
+            CONFIG_DIR: element.io/dis-beta
+        steps:
+            - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1
+              with:
+                  xcode-version: latest-stable
+
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+
+            - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+              with:
+                  node-version-file: .node-version
+                  cache: true
+                  install: false
+
+            # Ensure the prebuilt seshat binaries for both architectures get installed for the universal build
+            - name: Enable installing optional dependencies for both architectures
+              run: |
+                  cat >> pnpm-workspace.yaml <<EOF
+
+                  supportedArchitectures:
+                      os: [current]
+                      cpu: [x64, arm64]
+                  EOF
+
+            - name: Install Deps
+              run: pnpm install --frozen-lockfile
+
+            - name: Build Element Web
+              working-directory: apps/web
+              env:
+                  CI_PACKAGE: true
+              run: |
+                  cp "../desktop/$CONFIG_DIR/config.json" config.json
+                  pnpm run build
+
+            - name: Build webapp.asar
+              working-directory: apps/desktop
+              run: |
+                  rm -rf webapp webapp.asar
+                  cp -R ../web/webapp webapp
+                  cp -f "$CONFIG_DIR/config.json" webapp/config.json
+                  pnpm run asar-webapp
+
+            - name: Build App
+              working-directory: apps/desktop
+              env:
+                  CSC_IDENTITY_AUTO_DISCOVERY: false
+                  VARIANT_PATH: ${{ env.CONFIG_DIR }}/build.json
+              run: pnpm run build:universal --publish never -m dmg zip
+
+            - name: Assert dmg and zip are present
+              working-directory: apps/desktop
+              run: |
+                  ls -la dist
+                  test -f "$(ls dist/*.dmg | head -n1)"
+                  test -f "$(ls dist/*-mac.zip | head -n1)"
+
+            - name: Upload Artifacts
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              with:
+                  name: element-dis-beta-macos
+                  path: |
+                      apps/desktop/dist/*.dmg
+                      apps/desktop/dist/*-mac.zip
+                  retention-days: 14

@@ -1,0 +1,71 @@
+/*
+ * Copyright 2026 Element Creations Ltd.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Commercial
+ * Please see LICENSE files in the repository root for full details.
+ */
+
+.participants {
+    list-style: none;
+    margin: 0;
+    /* Indent the participants under the room name, like the members of a voice channel */
+    padding: 0 var(--cpd-space-3x) 0 calc(var(--cpd-space-3x) + var(--cpd-space-2x) + var(--cpd-space-8x));
+    display: flex;
+    flex-direction: column;
+    gap: var(--cpd-space-0-5x);
+}
+
+.participant {
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-2x);
+    min-height: 28px;
+    padding: 0 var(--cpd-space-2x);
+    border-radius: 6px;
+    min-width: 0;
+
+    font: var(--cpd-font-body-sm-regular);
+    letter-spacing: var(--cpd-font-letter-spacing-body-sm);
+    color: var(--cpd-color-text-secondary);
+}
+
+.avatar {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.name {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Presence dot in the bottom right corner of the avatar, ringed with the room list background */
+.presence {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    border-radius: 100%;
+    background: var(--cpd-color-bg-canvas-default);
+}
+
+/* Same colours as the presence indicator of the member list */
+.online {
+    color: var(--cpd-color-icon-accent-primary);
+}
+
+.away {
+    color: var(--cpd-color-icon-quaternary);
+}
+
+.busy,
+.offline {
+    color: var(--cpd-color-icon-tertiary);
+}

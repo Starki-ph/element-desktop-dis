@@ -1,0 +1,115 @@
+/*
+ * Copyright 2026 element-dis contributors
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Commercial
+ * Please see LICENSE files in the repository root for full details.
+ */
+
+.mx_UserControlPanel {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-1x);
+    margin: var(--cpd-space-2x);
+    padding: var(--cpd-space-1-5x) var(--cpd-space-2x);
+    border-radius: var(--cpd-space-3x);
+    background-color: var(--cpd-color-bg-subtle-secondary);
+}
+
+.mx_UserControlPanel_identity {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-2x);
+    padding: var(--cpd-space-1x);
+    border-radius: var(--cpd-space-2x);
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        background-color: var(--cpd-color-bg-subtle-primary);
+    }
+}
+
+.mx_UserControlPanel_avatar {
+    flex-shrink: 0;
+}
+
+.mx_UserControlPanel_names {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+}
+
+.mx_UserControlPanel_name,
+.mx_UserControlPanel_status {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mx_UserControlPanel_name {
+    font: var(--cpd-font-body-md-semibold);
+    color: var(--cpd-color-text-primary);
+}
+
+.mx_UserControlPanel_status {
+    font: var(--cpd-font-body-sm-regular);
+    color: var(--cpd-color-text-secondary);
+}
+
+.mx_UserControlPanel_controls,
+.mx_UserControlPanel_control {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.mx_UserControlPanel_button,
+.mx_UserControlPanel_deviceMenuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--cpd-space-2x);
+    color: var(--cpd-color-icon-secondary);
+
+    &:hover,
+    &[aria-expanded="true"] {
+        background-color: var(--cpd-color-bg-subtle-primary);
+        color: var(--cpd-color-icon-primary);
+    }
+}
+
+.mx_UserControlPanel_button {
+    width: 32px;
+    height: 32px;
+}
+
+.mx_UserControlPanel_button_off {
+    color: var(--cpd-color-icon-critical-primary);
+
+    &:hover {
+        color: var(--cpd-color-icon-critical-primary);
+    }
+}
+
+.mx_UserControlPanel_deviceMenuButton {
+    width: 16px;
+    height: 32px;
+}
+
+/* The status dots in the status menu, in place of an icon */
+.mx_UserControlPanel_statusIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+
+    .mx_PresenceIconView svg {
+        width: 12px;
+        height: 12px;
+    }
+}
