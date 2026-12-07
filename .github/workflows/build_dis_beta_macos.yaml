@@ -16,7 +16,7 @@ permissions:
 jobs:
     build:
         name: Build macOS Universal
-        runs-on: macos-26
+        runs-on: macos-15
         env:
             CONFIG_DIR: element.io/dis-beta
         steps:
